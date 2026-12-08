@@ -1,0 +1,42 @@
+name: Restaurant Cafe CI
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "01-restaurant-cafe/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "01-restaurant-cafe/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  build:
+    name: Install, Lint and Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 01-restaurant-cafe
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 01-restaurant-cafe/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build application
+        run: npm run build
